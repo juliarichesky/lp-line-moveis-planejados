@@ -2,11 +2,8 @@ import { Home, Gem, Wrench, Shield, type LucideIcon } from "lucide-react"
 import { Container } from "./ui/Container"
 import { Button } from "./ui/Button"
 import { Card } from "./ui/Card"
-import { contact, reasons } from "../data/content"
+import { contact, reasons, siteImages } from "../data/content"
 import { useReveal } from "../hooks/useReveal"
-
-const ABOUT_IMAGE =
-  "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1400&q=80"
 
 const iconMap: Record<(typeof reasons)[number]["icon"], LucideIcon> = {
   Home,
@@ -56,7 +53,7 @@ export function About() {
     <section
       id="sobre"
       ref={ref}
-      className="py-24 md:py-32 lg:py-40"
+      className="section"
       aria-labelledby="sobre-title"
     >
       <Container>
@@ -64,33 +61,35 @@ export function About() {
           <div className="reveal order-2 lg:order-1 lg:col-span-7">
             <div className="img-zoom aspect-[4/3] overflow-hidden rounded-[24px] md:aspect-[5/4]">
               <img
-                src={ABOUT_IMAGE}
-                alt="Sala de jantar com marcenaria em madeira clara e luz natural"
+                src={siteImages.about}
+                alt="Ambiente com marcenaria sob medida Line"
                 className="size-full object-cover"
                 loading="lazy"
+                decoding="async"
+                sizes="(max-width: 1024px) 100vw, 55vw"
               />
             </div>
           </div>
 
-          <div className="reveal reveal-delay-2 order-1 lg:order-2 lg:col-span-5">
+          <div className="reveal reveal-delay-2 order-1 text-center lg:order-2 lg:col-span-5 lg:text-left">
             <h2 id="sobre-title" className="text-section text-primary">
               Sobre a Line
             </h2>
 
             <div className="mt-8 space-y-5 text-body text-dark/70">
               <p>
-                A tradição em móveis vem desde 1979. A Line Móveis nasceu em
-                2009 — e desde então já foram mais de mil atendimentos na
-                Grande São Paulo.
+                A tradição em móveis vem desde 1979. Já são mais de 800
+                atendimentos na Grande São Paulo e imediações, de Campinas a
+                Mogi e demais regiões ao redor.
               </p>
               <p>
-                Cada projeto é desenhado e executado pela mesma equipe, da
-                primeira conversa até a instalação. Sem catálogo. Sem peças
-                genéricas. Só o que pertence ao lugar.
+                Cada projeto é desenhado à mão e executado com cuidado
+                minucioso: da conversa no WhatsApp à medição, do orçamento à
+                instalação.
               </p>
             </div>
 
-            <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <div className="mt-10 flex flex-row flex-wrap items-center justify-center gap-3 lg:justify-start">
               <Button
                 href={contact.whatsappHref}
                 variant="primary"
@@ -121,18 +120,18 @@ export function About() {
           </div>
         </div>
 
-        <div className="reveal mt-16 grid gap-5 sm:grid-cols-2 md:mt-20 lg:grid-cols-4 lg:gap-6">
+        <div className="reveal mt-14 grid gap-5 sm:grid-cols-2 md:mt-16 lg:grid-cols-4 lg:gap-6">
           {reasons.map((reason) => {
             const Icon = iconMap[reason.icon]
             return (
               <article key={reason.title}>
-                <Card className="flex h-full flex-col gap-5 bg-white/70 p-7 md:p-8">
+                <Card className="flex h-full flex-col items-center gap-5 bg-white/70 p-7 text-center md:p-8 lg:items-start lg:text-left">
                   <Icon
                     className="icon-hover size-6 text-accent"
                     strokeWidth={1.5}
                     aria-hidden
                   />
-                  <h3 className="font-display text-subtitle text-primary">
+                  <h3 className="text-subtitle text-primary">
                     {reason.title}
                   </h3>
                   <p className="text-small text-dark/65">{reason.description}</p>

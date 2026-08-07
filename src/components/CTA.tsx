@@ -1,55 +1,64 @@
+import { ArrowRight } from "lucide-react"
 import { Container } from "./ui/Container"
-import { Button } from "./ui/Button"
-import { contact } from "../data/content"
+import { contact, siteImages } from "../data/content"
 import { useReveal } from "../hooks/useReveal"
-
-const CTA_IMAGE =
-  "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=2000&q=80"
 
 export function CTA() {
   const ref = useReveal<HTMLElement>()
 
   return (
     <section
-      id="contato"
+      id="orcamento"
       ref={ref}
-      className="py-24 md:py-28 lg:py-32"
+      className="section-band relative overflow-hidden"
       aria-labelledby="cta-title"
     >
-      <Container>
-        <div className="reveal relative overflow-hidden rounded-[24px]">
-          <div className="absolute inset-0">
-            <img
-              src={CTA_IMAGE}
-              alt=""
-              className="size-full object-cover"
-              loading="lazy"
-              aria-hidden
-            />
-            <div
-              className="absolute inset-0"
-              style={{ background: "rgba(25, 30, 38, 0.72)" }}
-              aria-hidden
-            />
-          </div>
+      <div className="absolute inset-0">
+        <img
+          src={siteImages.cta}
+          alt=""
+          className="size-full object-cover"
+          loading="lazy"
+          decoding="async"
+          sizes="100vw"
+          aria-hidden
+        />
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(90deg, rgba(15, 22, 32, 0.94) 0%, rgba(26, 43, 60, 0.85) 42%, rgba(26, 43, 60, 0.55) 70%, rgba(26, 43, 60, 0.4) 100%)",
+          }}
+          aria-hidden
+        />
+      </div>
 
-          <div className="relative z-10 flex flex-col items-start justify-between gap-8 px-8 py-14 sm:px-12 md:flex-row md:items-center md:px-16 md:py-16 lg:px-20">
+      <Container className="relative z-10">
+        <div className="reveal flex flex-col items-center gap-8 text-center md:flex-row md:items-center md:justify-between md:gap-12 md:text-left">
+          <div className="max-w-xl">
             <h2
               id="cta-title"
-              className="max-w-xl text-section text-neutral-light"
+              className="text-section text-neutral-light"
             >
-              Vamos transformar seu espaço?
+              Vamos transformar
+              <br />
+              seu espaço?
             </h2>
-            <Button
-              href={contact.whatsappHref}
-              variant="accent"
-              size="lg"
-              showArrow
-              className="shrink-0"
-            >
-              Solicitar orçamento
-            </Button>
+            <p className="mx-auto mt-4 max-w-md text-[0.95rem] leading-relaxed text-neutral-light/70 sm:text-[1.05rem] md:mx-0">
+              Solicite um orçamento e dê o primeiro passo para o seu projeto
+              dos sonhos.
+            </p>
           </div>
+
+          <a
+            href={contact.whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-motion inline-flex shrink-0 items-center justify-center gap-2.5 rounded-full bg-accent px-8 py-4 text-[15px] font-medium tracking-[0.04em] text-neutral-light hover:bg-[#a67a56]"
+          >
+            Solicitar orçamento
+            <ArrowRight className="size-4" strokeWidth={1.5} aria-hidden />
+          </a>
         </div>
       </Container>
     </section>

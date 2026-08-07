@@ -1,10 +1,12 @@
-import { useEffect, useState, useCallback } from "react"
+import { useCallback, useEffect, useRef, useState } from "react"
 import { ChevronLeft, ChevronRight, ArrowUpRight } from "lucide-react"
 import { Container } from "./ui/Container"
 import { projects, contact } from "../data/content"
 
 export function Gallery() {
+  const sectionRef = useRef<HTMLElement>(null)
   const [active, setActive] = useState(0)
+  const [inView, setInView] = useState(false)
   const total = projects.length
   const project = projects[active]
 
@@ -18,6 +20,18 @@ export function Gallery() {
   )
 
   useEffect(() => {
+    const node = sectionRef.current
+    if (!node) return
+    const observer = new IntersectionObserver(
+      ([entry]) => setInView(entry.isIntersecting),
+      { rootMargin: "100px", threshold: 0.05 },
+    )
+    observer.observe(node)
+    return () => observer.disconnect()
+  }, [])
+
+  useEffect(() => {
+    if (!inView) return
     const prefersReduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
     ).matches
@@ -25,33 +39,43 @@ export function Gallery() {
 
     const id = window.setInterval(next, 6000)
     return () => window.clearInterval(id)
-  }, [next])
+  }, [inView, next])
+
+  const visibleIndexes = [active, (active + 1) % total, (active - 1 + total) % total]
 
   return (
     <section
       id="projetos"
-      className="relative flex min-h-svh items-end overflow-hidden"
+      ref={sectionRef}
+      className="relative flex min-h-[85svh] items-center overflow-hidden lg:min-h-svh lg:items-end"
       aria-labelledby="projetos-title"
     >
-      {projects.map((item, index) => (
-        <div
-          key={item.title}
-          className={[
-            "absolute inset-0 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]",
-            index === active
-              ? "z-0 opacity-100 scale-100"
-              : "pointer-events-none z-0 opacity-0 scale-[1.03]",
-          ].join(" ")}
-          aria-hidden={index !== active}
-        >
-          <img
-            src={item.image}
-            alt=""
-            className="size-full object-cover"
-            loading={index === 0 ? "eager" : "lazy"}
-          />
-        </div>
-      ))}
+      {projects.map((item, index) => {
+        if (!visibleIndexes.includes(index)) return null
+        const isActive = index === active
+        return (
+          <div
+            key={item.title}
+            className={[
+              "absolute inset-0 transition-opacity duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]",
+              isActive
+                ? "z-0 opacity-100"
+                : "pointer-events-none z-0 opacity-0",
+            ].join(" ")}
+            aria-hidden={!isActive}
+          >
+            <img
+              src={item.image}
+              alt=""
+              className="size-full object-cover"
+              loading={index === 0 ? "eager" : "lazy"}
+              decoding="async"
+              fetchPriority={isActive && index === 0 ? "high" : "low"}
+              sizes="100vw"
+            />
+          </div>
+        )
+      })}
 
       <div
         className="absolute inset-0 z-[1]"
@@ -73,40 +97,37 @@ export function Gallery() {
       <button
         type="button"
         onClick={prev}
-        className="btn-motion absolute top-1/2 left-4 z-20 flex size-11 -translate-y-1/2 items-center justify-center rounded-full border border-neutral-light/30 bg-black/20 text-neutral-light backdrop-blur-sm hover:border-neutral-light/60 hover:bg-neutral-light hover:text-primary sm:left-6 md:left-8 lg:left-10"
+        className="btn-motion absolute top-1/2 left-3 z-20 flex size-9 -translate-y-1/2 items-center justify-center rounded-full border border-neutral-light/30 bg-black/20 text-neutral-light backdrop-blur-sm hover:border-neutral-light/60 hover:bg-neutral-light hover:text-primary sm:left-6 sm:size-10 md:left-8 lg:left-10"
         aria-label="Projeto anterior"
       >
-        <ChevronLeft className="size-5" strokeWidth={1.5} />
+        <ChevronLeft className="size-4" strokeWidth={1.5} />
       </button>
       <button
         type="button"
         onClick={next}
-        className="btn-motion absolute top-1/2 right-4 z-20 flex size-11 -translate-y-1/2 items-center justify-center rounded-full border border-neutral-light/30 bg-black/20 text-neutral-light backdrop-blur-sm hover:border-neutral-light/60 hover:bg-neutral-light hover:text-primary sm:right-6 md:right-8 lg:right-10"
+        className="btn-motion absolute top-1/2 right-3 z-20 flex size-9 -translate-y-1/2 items-center justify-center rounded-full border border-neutral-light/30 bg-black/20 text-neutral-light backdrop-blur-sm hover:border-neutral-light/60 hover:bg-neutral-light hover:text-primary sm:right-6 sm:size-10 md:right-8 lg:right-10"
         aria-label="Próximo projeto"
       >
-        <ChevronRight className="size-5" strokeWidth={1.5} />
+        <ChevronRight className="size-4" strokeWidth={1.5} />
       </button>
 
-      <Container className="relative z-10 w-full pb-14 pt-32 sm:pb-16 md:pb-20 lg:pb-24">
-        <div className="flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-2xl">
-            <h2
-              id="projetos-title"
-              className="font-display text-[clamp(1.5rem,1.1rem+1vw,2rem)] font-normal tracking-[-0.015em] text-neutral-light/70"
-            >
+      <Container className="relative z-10 w-full px-4 pb-16 pt-24 sm:pb-16 md:pb-20 lg:pb-24 lg:pt-32">
+        <div className="flex flex-col items-center gap-8 text-center lg:flex-row lg:items-end lg:justify-between lg:text-left">
+          <div className="mx-auto max-w-2xl lg:mx-0">
+            <h2 id="projetos-title" className="text-section text-neutral-light">
               Projetos em Destaque
             </h2>
-            <p className="mt-6 text-[12px] tracking-[0.16em] text-accent uppercase">
+            <p className="mt-5 text-[12px] tracking-[0.16em] text-accent uppercase md:mt-6">
               {project.category}
               <span className="mx-2 text-neutral-light/35" aria-hidden>
                 ·
               </span>
               {project.location}
             </p>
-            <h3 className="mt-3 font-display text-[clamp(2rem,1.4rem+2vw,3.5rem)] font-normal tracking-[-0.02em] text-neutral-light">
+            <h3 className="mt-3 font-display text-[clamp(1.75rem,1.3rem+1.2vw,2.75rem)] font-normal tracking-[-0.02em] text-neutral-light">
               {project.title}
             </h3>
-            <p className="mt-4 max-w-lg text-[1.05rem] leading-relaxed text-neutral-light/75">
+            <p className="mx-auto mt-4 max-w-lg text-[1.05rem] leading-relaxed text-neutral-light/75 lg:mx-0">
               {project.description}
             </p>
 
@@ -121,7 +142,7 @@ export function Gallery() {
             </a>
           </div>
 
-          <div className="flex flex-col items-start gap-5 lg:items-end">
+          <div className="flex flex-col items-center gap-4 lg:items-end lg:gap-5">
             <div
               className="flex gap-2.5"
               role="tablist"
@@ -136,7 +157,7 @@ export function Gallery() {
                   aria-label={item.title}
                   onClick={() => setActive(index)}
                   className={[
-                    "h-1.5 rounded-full transition-all duration-400",
+                    "h-1.5 rounded-full transition-all duration-300",
                     active === index
                       ? "w-10 bg-accent"
                       : "w-5 bg-neutral-light/30 hover:bg-neutral-light/55",
@@ -145,7 +166,7 @@ export function Gallery() {
               ))}
             </div>
             <p className="text-small tracking-[0.14em] text-neutral-light/45">
-              {String(active + 1).padStart(2, "0")} —{" "}
+              {String(active + 1).padStart(2, "0")} /{" "}
               {String(total).padStart(2, "0")}
             </p>
           </div>

@@ -1,4 +1,4 @@
-import { Mail, MapPin, Phone } from "lucide-react"
+import { Clock, Mail, Phone } from "lucide-react"
 import { Container } from "./ui/Container"
 import { contact, navLinks } from "../data/content"
 
@@ -22,64 +22,25 @@ function InstagramIcon({ className }: { className?: string }) {
   )
 }
 
-function PinterestIcon({ className }: { className?: string }) {
-  return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className={className}
-      aria-hidden
-    >
-      <circle cx="12" cy="12" r="10" />
-      <path d="M8 12c0 2.5 1.5 4 3.2 4 .9 0 1.5-.5 1.5-1.3 0-.4-.1-.8-.3-1.2l-.8-3.2" />
-      <path d="M10.5 8.5c.4-.6 1.1-1 1.9-1 1.4 0 2.4 1 2.4 2.6 0 2-1.1 3.4-2.7 3.4-.7 0-1.3-.4-1.5-.9" />
-    </svg>
-  )
-}
-
-function LinkedInIcon({ className }: { className?: string }) {
-  return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className={className}
-      aria-hidden
-    >
-      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" />
-      <rect width="4" height="12" x="2" y="9" />
-      <circle cx="4" cy="4" r="2" />
-    </svg>
-  )
-}
-
 export function Footer() {
   const year = new Date().getFullYear()
 
   return (
-    <footer className="bg-[#0f1620] pb-10 pt-16 text-neutral-light md:pt-20">
+    <footer className="bg-[#0f1620] pb-10 pt-20 text-neutral-light md:pb-12 md:pt-24">
       <Container>
-        <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-12 lg:gap-10">
-          <div className="lg:col-span-4">
-            <a href="#topo" className="inline-flex flex-col leading-none">
-              <span className="font-display text-[1.75rem] font-normal tracking-[0.14em]">
-                LINE
-              </span>
-              <span className="mt-1 text-[9px] font-medium tracking-[0.28em] text-neutral-light/55 uppercase">
-                Móveis Planejados
-              </span>
+        <div className="grid gap-12 text-center md:grid-cols-2 md:text-left lg:grid-cols-12 lg:gap-10">
+          <div className="flex flex-col items-center md:items-start lg:col-span-4">
+            <a href="#topo" className="inline-flex items-center">
+              <img
+                src="/line-branco.png"
+                alt="Line Móveis Planejados"
+                className="h-14 w-auto object-contain sm:h-16"
+                width={240}
+                height={64}
+              />
             </a>
             <p className="mt-5 max-w-xs text-small text-neutral-light/55">
-              Móveis sob medida com critério arquitetônico. São Paulo.
+              Móveis sob medida desde 1979. Grande São Paulo e imediações.
             </p>
           </div>
 
@@ -105,64 +66,45 @@ export function Footer() {
             <p className="text-[11px] font-medium tracking-[0.2em] text-neutral-light/40 uppercase">
               Contato
             </p>
-            <ul className="mt-5 space-y-4 text-[15px] text-neutral-light/75">
-              <li>
-                <a
-                  href={contact.phoneHref}
-                  className="inline-flex items-center gap-3 transition-colors hover:text-accent"
-                >
-                  <Phone className="size-4 shrink-0 text-accent" strokeWidth={1.5} aria-hidden />
-                  {contact.phone}
-                </a>
-              </li>
-              <li>
-                <a
-                  href={contact.emailHref}
-                  className="inline-flex items-center gap-3 transition-colors hover:text-accent"
-                >
-                  <Mail className="size-4 shrink-0 text-accent" strokeWidth={1.5} aria-hidden />
-                  {contact.email}
-                </a>
-              </li>
-              <li className="inline-flex items-start gap-3">
-                <MapPin className="mt-0.5 size-4 shrink-0 text-accent" strokeWidth={1.5} aria-hidden />
-                <span>{contact.address}</span>
-              </li>
-            </ul>
+            <ul className="mx-auto mt-5 grid w-full max-w-[22rem] grid-cols-[1.25rem_1fr] items-start gap-x-3 gap-y-4 text-left text-[15px] text-neutral-light/75 md:mx-0 md:max-w-none">
+              <Phone className="mt-0.5 size-4 text-accent" strokeWidth={1.5} aria-hidden />
+              <a
+                href={contact.phoneHref}
+                className="transition-colors hover:text-accent"
+              >
+                {contact.phone}
+              </a>
 
-            <div className="mt-8 flex gap-3">
+              <Mail className="mt-0.5 size-4 text-accent" strokeWidth={1.5} aria-hidden />
+              <a
+                href={contact.emailHref}
+                className="break-all transition-colors hover:text-accent"
+              >
+                {contact.email}
+              </a>
+
+              <Clock className="mt-0.5 size-4 text-accent" strokeWidth={1.5} aria-hidden />
+              <span className="flex flex-col gap-1">
+                <span>{contact.hours.weekdays}</span>
+                <span className="text-[13px] text-neutral-light/50">
+                  {contact.hours.extra}
+                </span>
+              </span>
+
+              <InstagramIcon className="mt-0.5 size-4 text-accent" />
               <a
                 href={contact.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex size-10 items-center justify-center rounded-full border border-neutral-light/20 text-neutral-light/70 transition-colors hover:border-accent hover:text-accent"
-                aria-label="Instagram"
+                className="transition-colors hover:text-accent"
               >
-                <InstagramIcon className="size-4" />
+                {contact.instagramHandle}
               </a>
-              <a
-                href={contact.pinterest}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex size-10 items-center justify-center rounded-full border border-neutral-light/20 text-neutral-light/70 transition-colors hover:border-accent hover:text-accent"
-                aria-label="Pinterest"
-              >
-                <PinterestIcon className="size-4" />
-              </a>
-              <a
-                href={contact.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex size-10 items-center justify-center rounded-full border border-neutral-light/20 text-neutral-light/70 transition-colors hover:border-accent hover:text-accent"
-                aria-label="LinkedIn"
-              >
-                <LinkedInIcon className="size-4" />
-              </a>
-            </div>
+            </ul>
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col gap-3 border-t border-neutral-light/10 pt-8 text-small text-neutral-light/40 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-14 flex flex-col items-center gap-3 border-t border-neutral-light/10 pt-8 text-center text-small text-neutral-light/40 sm:flex-row sm:items-center sm:justify-between sm:text-left">
           <p>© {year} Line Móveis Planejados. Todos os direitos reservados.</p>
           <p className="tracking-[0.06em]">São Paulo · Brasil</p>
         </div>

@@ -1,8 +1,6 @@
 import { Container } from "./ui/Container"
 import { Button } from "./ui/Button"
-
-const HERO_IMAGE =
-  "https://images.unsplash.com/photo-1600489000022-c2086d79f9d4?auto=format&fit=crop&w=2400&q=80"
+import { siteImages } from "../data/content"
 
 export function Hero() {
   return (
@@ -13,10 +11,12 @@ export function Hero() {
     >
       <div className="absolute inset-0">
         <img
-          src={HERO_IMAGE}
-          alt="Cozinha planejada em madeira escura com ilha em mármore"
+          src={siteImages.hero}
+          alt="Marcenaria sob medida Line Móveis Planejados"
           className="size-full object-cover"
           fetchPriority="high"
+          decoding="async"
+          sizes="100vw"
         />
         <div
           className="absolute inset-0"
@@ -37,7 +37,7 @@ export function Hero() {
       </div>
 
       <Container className="relative z-10 w-full py-32 md:py-36 lg:py-40">
-        <div className="max-w-2xl lg:max-w-[38rem]">
+        <div className="mx-auto max-w-2xl text-center lg:mx-0 lg:max-w-[38rem] lg:text-left">
           <h1 className="hero-fade text-hero text-neutral-light">
             Projetamos ambientes
             <br />
@@ -45,11 +45,11 @@ export function Hero() {
             <br />
             estilo de vida.
           </h1>
-          <p className="hero-fade hero-fade-delay mt-5 max-w-md text-[1.05rem] font-normal leading-relaxed tracking-normal text-neutral-light/85 md:mt-6">
+          <p className="hero-fade hero-fade-delay mx-auto mt-5 max-w-md text-[1.05rem] font-normal leading-relaxed tracking-normal text-neutral-light/85 md:mt-6 lg:mx-0">
             Design sob medida, funcionalidade e acabamento impecável para
             transformar cada espaço da sua casa.
           </p>
-          <div className="hero-fade hero-fade-delay-2 mt-10 flex flex-col gap-4 sm:flex-row sm:items-center md:mt-12">
+          <div className="hero-fade hero-fade-delay-2 mt-10 flex flex-col items-center gap-4 sm:flex-row sm:justify-center md:mt-12 lg:justify-start">
             <Button href="#contato" variant="primary" size="lg">
               Solicitar orçamento
             </Button>

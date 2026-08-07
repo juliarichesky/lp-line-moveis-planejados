@@ -18,7 +18,7 @@ export function ProjectCard({
       <div className="img-zoom absolute inset-0">
         <img
           src={image}
-          alt={`${title} — ${category}`}
+          alt={`${title}, ${category}`}
           className="size-full object-cover"
           loading="lazy"
         />
@@ -31,7 +31,7 @@ export function ProjectCard({
         <p className="text-[12px] tracking-[0.14em] text-neutral-light/70 uppercase">
           {category}
         </p>
-        <h3 className="mt-1 font-display text-xl font-normal text-neutral-light md:text-[1.35rem]">
+        <h3 className="mt-1 text-xl font-medium text-neutral-light md:text-[1.35rem]">
           {title}
         </h3>
       </div>

@@ -20,7 +20,7 @@ export function SectionTitle({
   const alignment =
     align === "center"
       ? "mx-auto text-center items-center"
-      : "items-start text-left"
+      : "mx-auto items-center text-center lg:mx-0 lg:items-start lg:text-left"
 
   return (
     <div className={`flex max-w-3xl flex-col gap-5 ${alignment} ${className}`}>

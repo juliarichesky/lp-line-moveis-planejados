@@ -41,20 +41,23 @@ function StatItem({
   suffix,
   label,
   active,
+  animate = true,
 }: {
   value: number
   prefix?: string
   suffix: string
   label: string
   active: boolean
+  animate?: boolean
 }) {
-  const count = useCountUp(value, active)
+  const count = useCountUp(value, active && animate)
+  const display = animate ? count : value
 
   return (
     <div className="text-center">
-      <p className="font-display text-[clamp(2.5rem,1.8rem+2vw,3.75rem)] font-normal tracking-[-0.02em] text-neutral-light">
+      <p className="text-[clamp(2.5rem,1.8rem+2vw,3.75rem)] font-medium tracking-[-0.02em] text-neutral-light">
         {prefix}
-        {count}
+        {display}
         {suffix}
       </p>
       <p className="mt-3 text-small tracking-[0.1em] text-neutral-light/60 uppercase">
@@ -91,7 +94,7 @@ export function Stats() {
   return (
     <section
       ref={ref}
-      className="bg-primary py-16 md:py-20 lg:py-24"
+      className="section-band bg-primary"
       aria-label="Números do estúdio"
     >
       <Container>
